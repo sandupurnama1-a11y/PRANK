@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Anda Sedang Diproses...</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    color: lime;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+  }
+  #message {
+    font-size: 1.5rem;
+  }
+  #final {
+    display: none;
+    color: white;
+    font-size: 2rem;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div id="message">Mengambil data HP anda...</div>
+  <div id="final">INI CUMA PRANK 😎</div>
+
+<script>
+let body = document.body;
+let message = document.getElementById("message");
+let finalMsg = document.getElementById("final");
+let colors = ["red", "blue"];
+let i = 0;
+
+setTimeout(() => {
+  let colorInterval = setInterval(() => {
+    body.style.backgroundColor = colors[i % 2];
+    i++;
+  }, 200);
+
+  setTimeout(() => {
+    clearInterval(colorInterval);
+    body.style.backgroundColor = "black";
+    message.style.display = "none";
+    finalMsg.style.display = "block";
+    finalMsg.textContent = "INI CUMA PRANK!!! 😂";
+  }, 40000); // 40 detik
+}, 3000);
+</script>
+</body>
+</html>
